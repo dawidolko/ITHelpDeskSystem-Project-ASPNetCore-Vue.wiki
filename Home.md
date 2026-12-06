@@ -1,82 +1,48 @@
-# ITHelpDeskSystem Project ASPNetCore Vue
+# IT Help Desk System
 
-[![Build](https://img.shields.io/github/actions/workflow/status/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/Build.yml?label=build&logo=github)](https://github.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/actions)
-[![License](https://img.shields.io/github/license/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue)](https://github.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/blob/main/LICENSE)
-[![Stars](https://img.shields.io/github/stars/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue?style=social)](https://github.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/stargazers)
+IT Help Desk System is a ticketing app for technical support requests: an ASP.NET Core 9 REST API with Entity Framework Core and MySQL, and a Vue 3 + TypeScript single-page app styled with Tailwind CSS. It covers the ticket lifecycle, role-based access for users, technicians and admins, comments and internal notes, and dashboard statistics. It was built for the Internet Applications 2 course.
 
-## Overview
+Ticket lists go through one query object that combines sorting, filtering, search and pagination (called SFWP in the project docs) and returns a paged result.
 
-A comprehensive IT helpdesk ticketing system combining ASP.NET Core backend with Vue.js frontend. This full-stack application provides complete incident management, ticket tracking, knowledge base, and reporting capabilities for IT support teams to efficiently handle service requests and technical issues.
+**Live demo:** [ithelpdesk.dawidolko.pl](https://ithelpdesk.dawidolko.pl) · **Video demo:** [YouTube walkthrough](https://youtu.be/CjPaI4beypc)
 
-### Key Features
+## Features
 
-- 🎫 **Ticket Management** - Create, track, and resolve support tickets
-- 👥 **User Roles** - Admin, technician, and end-user permissions
-- 📊 **Dashboard Analytics** - Real-time ticket statistics and metrics
-- 🔔 **Notifications** - Email and in-app ticket updates
-- 📚 **Knowledge Base** - Self-service documentation and FAQs
-- 🏷️ **Priority Levels** - Categorize and prioritize tickets
-- 💬 **Comment System** - Internal notes and user communication
-- 📈 **Reporting** - Generate performance and SLA reports
+- Ticket create, read, update, delete (delete is admin only); assignment to technicians
+- Seven statuses (New, Open, InProgress, OnHold, Resolved, Closed, Reopened), four priorities, seven categories
+- Overdue detection by priority: Critical 4 h, High 24 h, Medium 72 h, Low 168 h
+- View counter per ticket
+- Search, filters (status, priority, category, assignee, creator, overdue), sorting and pagination in one request
+- JWT login and public registration (new accounts get the User role); BCrypt password hashing
+- Roles: User sees own tickets, Technician sees all, Admin manages users and roles
+- Public comments and internal notes on a ticket timeline
+- Statistics endpoint and dashboard
+- Swagger UI and `/api/health`
+- Seed data: 18 users across the three roles, 20 tickets, comments
+- An accessibility panel on every page (text size, contrast, font, motion)
 
-## Technology Stack
+## Tech stack
 
-- **ASP.NET Core** - Backend framework
-- **Vue.js** - Frontend JavaScript framework
-- **Entity Framework Core** - ORM for database operations
-- **SQL Server** - Database management
-- **Vuex** - State management
-- **Vue Router** - Client-side routing
-- **SignalR** - Real-time notifications
+| Part | Technology |
+| --- | --- |
+| Backend | .NET 9 (`net9.0`), ASP.NET Core, EF Core 8.0.11, Pomelo.EntityFrameworkCore.MySql 8.0.2, JwtBearer 9.0.10, BCrypt.Net-Next 4.0.3, Swashbuckle 7.2.0 |
+| Frontend | Vue 3.3, TypeScript 5, Pinia 2, Vue Router 4, Axios, @unhead/vue, Tailwind CSS 3, Vite 4, vue-tsc |
+| Database | MySQL 8.0 |
+| Deploy | GitHub Actions over SSH, Docker Compose, Nginx |
 
-## Project Structure
+## Pages
 
-```
-ITHelpDeskSystem-Project-ASPNetCore-Vue/
-├── Backend/
-│   ├── Controllers/
-│   ├── Models/
-│   ├── Services/
-│   └── Data/
-├── Frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── views/
-│   │   ├── store/
-│   │   └── router/
-├── Database/
-└── README.md
-```
+- [[Getting Started|Getting-Started]]
+- [[Architecture]]
+- [[Deployment]]
+- [[FAQ]]
+- [[Support]]
 
-## Quick Start
+## Documentation
 
-```bash
-# Clone repository
-git clone https://github.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue.git
+- Technical documentation (Polish): [`docs/README.md`](https://github.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/blob/main/docs/README.md)
+- Tailwind conventions: [`docs/TAILWIND_CLASSES_GUIDE.md`](https://github.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/blob/main/docs/TAILWIND_CLASSES_GUIDE.md)
+- Diagrams: [`docs/diagrams`](https://github.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/tree/main/docs/diagrams)
+- Docker guide: [`.tools/docker/README.md`](https://github.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/blob/main/.tools/docker/README.md)
 
-# Navigate to project
-cd ITHelpDeskSystem-Project-ASPNetCore-Vue
-
-# Backend setup
-cd Backend
-dotnet restore
-dotnet ef database update
-dotnet run
-
-# Frontend setup (in new terminal)
-cd Frontend
-npm install
-npm run serve
-
-# Build for production
-npm run build
-```
-
-## Author
-
-**Dawid Olko**
-- GitHub: https://github.com/dawidolko
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
+License: MIT, see [LICENSE](https://github.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/blob/main/LICENSE).
