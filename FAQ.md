@@ -10,7 +10,7 @@
 
 ### How long is a login valid?
 
-Seven days. `AuthController` sets the token expiry with `AddDays(7)`. The README mentions a `Jwt:ExpiryMinutes` setting, but `appsettings.json` has no such key and the code does not read one.
+Seven days. `AuthController` sets the token expiry with `AddDays(7)`. There is no setting for it in `appsettings.json`.
 
 ### Do I have to run migrations by hand?
 
