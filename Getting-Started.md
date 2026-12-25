@@ -24,6 +24,8 @@ docker compose up -d       # or ./start.sh / start.bat
 
 The backend applies EF Core migrations and seeds the database on start. Ports and credentials can be overridden, see [[Deployment]].
 
+![Login page with email and password fields](https://raw.githubusercontent.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/main/docs/screenshots/login.webp)
+
 ## Run locally
 
 ### Database

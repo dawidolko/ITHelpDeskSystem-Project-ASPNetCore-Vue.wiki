@@ -67,3 +67,5 @@ flowchart LR
 ```
 
 In local and development Docker setups the browser calls the API directly (`http://localhost:5000/api` or `http://localhost:5001/api`). In production the frontend is built with `VITE_API_URL=/api` and Nginx forwards `/api/` to the backend, which is not published outside the Docker network.
+
+![Application Architecture](https://raw.githubusercontent.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/main/docs/diagrams/architecture.svg)

@@ -1,5 +1,7 @@
 # IT Help Desk System
 
+![IT Help Desk System: a picture of the project above a band with its logo, its name and ithelpdesk.dawidolko.pl](https://raw.githubusercontent.com/wiki/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/images/banner.jpg)
+
 IT Help Desk System is a ticketing app for technical support requests: an ASP.NET Core 9 REST API with Entity Framework Core and MySQL, and a Vue 3 + TypeScript single-page app styled with Tailwind CSS. It covers the ticket lifecycle, role-based access for users, technicians and admins, comments and internal notes, and dashboard statistics. It was built for the Internet Applications 2 course.
 
 Ticket lists go through one query object that combines sorting, filtering, search and pagination (called SFWP in the project docs) and returns a paged result.
@@ -20,6 +22,10 @@ Ticket lists go through one query object that combines sorting, filtering, searc
 - Swagger UI and `/api/health`
 - Seed data: 18 users across the three roles, 20 tickets, comments
 - An accessibility panel on every page (text size, contrast, font, motion)
+
+![Dashboard with total, open, in progress, resolved, critical and overdue ticket counters and average resolution time](https://raw.githubusercontent.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/main/docs/screenshots/dashboard.webp)
+
+![Statistics page with aggregated ticket metrics](https://raw.githubusercontent.com/dawidolko/ITHelpDeskSystem-Project-ASPNetCore-Vue/main/docs/screenshots/statistics.webp)
 
 ## Tech stack
 
